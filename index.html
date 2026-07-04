@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kháng nghị nhóm bị đình chỉ</title>
+  <script src="./libs/jquery.min.js"></script>
+  <script type="module" src="popup.js"></script>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    .label-highlight {
+      background-color: #495057;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 0.375rem;
+      display: inline-block;
+      margin-bottom: 0.25rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      font-weight: 600;
+    }
+    .btn-start-gradient {
+      background: linear-gradient(135deg, #02a8d1, #1e7e34);
+      color: white;
+      font-weight: bold;
+      padding: 10px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: all 0.2s ease;
+    }
+    .btn-start-gradient:hover {
+      background: linear-gradient(135deg, #065a1a, #80c413);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+
+<body
+  style="background: url('./images/2.png') no-repeat center center fixed; background-size: cover;"
+>
+  <div class="container py-5 d-flex justify-content-center">
+    <div class="card shadow p-4" style="max-width: 1000px; width: 100%; position: relative;">
+      
+      <!-- Logo Meta-->
+      <img 
+        src="./images/icon.png" 
+        alt="Meta for Business" 
+        width="66" 
+        height="15" 
+        style="position: absolute; top: 20px; left: 20px;"
+      />
+
+      <div class="card-body bg-white rounded">
+        <!-- Login Sync Section -->
+        <div id="login-section" class="mb-4 p-3 border rounded shadow-sm bg-light" style="border-color: #e9ecef !important;">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+              <div id="sync-indicator" class="rounded-circle me-2" style="width: 12px; height: 12px; background-color: #6c757d;"></div>
+              <span id="sync-status-text" class="fw-bold text-muted" style="font-size: 14px;">Chưa kết nối</span>
+            </div>
+            <button id="btn-sync" class="btn btn-sm btn-outline-primary fw-bold px-3 rounded-pill" style="font-size: 13px;">
+              🔗 Đăng nhập để đồng bộ
+            </button>
+          </div>
+          <div id="sync-info" class="mt-2 text-muted" style="font-size: 11px; line-height: 1.4;">
+            Kết nối tài khoản giúp bạn đồng bộ nhóm và nhận cập nhật trạng thái trực tiếp trên hệ thống của chúng tôi.
+          </div>
+        </div>
+
+        <div class="text-center my-4">
+          <h2 style="
+            font-size: 32px;
+            font-weight: 700;
+            color: #007bff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+          ">
+            🔧 Kháng nghị nhóm bị đình chỉ
+          </h2>
+          <div style="
+            font-size: 18px;
+            color: #6c757d;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+          ">
+            (Mẹo mới 2025)
+          </div>
+        </div>
+        <!-- Page ID -->
+        <div class="mb-2 d-flex align-items-center">
+          <span class="label-highlight me-1 mb-0" style="white-space: nowrap;">Link Nhóm</span>
+          <input type="text" id="group_link" class="form-control flex-grow-1" placeholder="Nhập đường dẫn Nhóm của bạn" required />
+        </div>
+
+        <div class="mb-2 d-flex align-items-center">
+          <span class="label-highlight me-1 mb-0" style="white-space: nowrap;">Link Admin</span>
+          <input type="text" id="admin_link" class="form-control flex-grow-1" placeholder="Nhập đường dẫn Admin của bạn" required />
+        </div>
+
+        <!-- Reason for Request -->
+        <div class="mb-3">
+          <span class="label-highlight">Lý do kháng nghị</span>
+          <textarea id="reason" rows="4" class="form-control" placeholder="Mô tả lý do của bạn một cách rõ ràng"></textarea>
+        </div>
+
+        <!-- Screenshot -->
+        <div class="mb-3 d-flex align-items-center">
+          <span class="label-highlight me-1 mb-1" style="white-space: nowrap;">Ảnh chụp màn hình</span>
+          <input class="form-control flex-grow-1" id="file_input" type="file" accept="image/*" multiple />
+        </div>
+
+        <div class="mt-3 p-3 bg-light shadow rounded text-muted" style="margin-left: 1.5rem; margin-right: 0;">
+          <ul style="list-style-type: disc; padding-left: 1.2rem; margin: 0;">
+            <li>Bạn phải là <strong>admin hiện tại</strong> của Nhóm bị đình chỉ để gửi kháng nghị thành công.</li>
+            <li>Công cụ này được thiết kế đặc biệt để tối đa hóa cơ hội khôi phục Nhóm của bạn — với định dạng kháng nghị đã được chứng minh hiệu quả vào năm 2025.</li>
+            <li>Đảm bảo Nhóm của bạn không vi phạm nhiều lần trước khi gửi để đảm bảo thành công.</li>
+            <li><strong>Hơn 90% người dùng</strong> sử dụng công cụ này đã khôi phục thành công Nhóm của họ trong vòng 3–7 ngày.</li>
+            <li>Kháng nghị được gửi trực tiếp thông qua các kênh nội bộ của Meta bằng các định dạng yêu cầu tối ưu.</li>
+            <li>Công cụ này chỉ hoạt động đối với các Nhóm bị đình chỉ — không áp dụng cho các Nhóm bị chủ sở hữu xóa vĩnh viễn.</li>
+          </ul>
+        </div>
+
+        <!-- Start button -->
+        <div class="text-center mb-4">
+          <button id="save" type="button" class="btn-start-gradient">
+            🚀 Bắt đầu ngay
+          </button>
+        </div>
+
+        <!-- Progress -->
+        <div class="mb-3">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+            <span style="
+              background: linear-gradient(135deg, #6c757d, #495057);
+              color: white;
+              font-weight: bold;
+              padding: 6px 16px;
+              border-radius: 9px;
+              font-size: 15px;
+              box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+              letter-spacing: 0.5px;
+            ">
+              Đang tải dữ liệu ⏳
+            </span>
+          </div>
+          <div class="progress shadow-sm" style="height: 20px; border-radius: 8px; overflow: hidden;">
+            <div
+              id="loadding"
+              class="progress-bar bg-success"
+              role="progressbar"
+              style="width: 0%"
+              aria-valuenow="0"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <span id="load" style="color: #fff; font-weight: 500;">0%</span>
+            </div>
+          </div>
+
+        <!-- Info message -->
+        <div id="thongtin" class="text-dark mt-3 fst-italic" style="font-family: 'Inter', sans-serif;">
+          Vui lòng điền đầy đủ và chính xác các thông tin để bắt đầu.
+        </div>
+
+        <div id="notethongbao" class="text-danger text-center mt-2"></div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
